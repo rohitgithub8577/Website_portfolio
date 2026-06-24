@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio – Build Your Portfolio in Minutes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-icon"><i class="fas fa-layer-group"></i></span>
+      Portfolio
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#templates">Templates</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-primary-custom ms-2" href="templates.html">Get Started Free</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero-section" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="container">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="hero-badge mb-3">
+          <i class="fas fa-bolt"></i> No Coding Required
+        </div>
+        <h1 class="hero-title">
+          Create Your Portfolio<br/>
+          <span class="gradient-text">in Minutes</span>
+        </h1>
+        <p class="hero-subtitle">
+          Build stunning, professional portfolios without writing a single line of code.
+          Choose a template, fill your details, and download instantly.
+        </p>
+        <div class="hero-stats d-flex gap-4 mb-4">
+          <div class="stat-item">
+            <span class="stat-num">8+</span>
+            <span class="stat-label">Templates</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Free</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">5 min</span>
+            <span class="stat-label">Setup Time</span>
+          </div>
+        </div>
+        <div class="hero-btns d-flex gap-3 flex-wrap">
+          <a href="builder.html" class="btn btn-primary-custom btn-lg">
+            <i class="fas fa-rocket me-2"></i>Create Portfolio
+          </a>
+          <a href="templates.html" class="btn btn-outline-custom btn-lg">
+            <i class="fas fa-th-large me-2"></i>View Templates
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 mt-5 mt-lg-0" data-aos="fade-left">
+        <div class="hero-mockup">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="url-bar">Portfolio.app/myportfolio</span>
+            </div>
+            <div class="browser-content">
+              <div class="mock-hero">
+                <div class="mock-avatar"></div>
+                <div class="mock-lines">
+                  <div class="mock-line w-60"></div>
+                  <div class="mock-line w-40"></div>
+                  <div class="mock-line w-80 short"></div>
+                </div>
+              </div>
+              <div class="mock-skills">
+                <div class="mock-skill-bar" style="--w:90%"></div>
+                <div class="mock-skill-bar" style="--w:75%"></div>
+                <div class="mock-skill-bar" style="--w:85%"></div>
+              </div>
+              <div class="mock-cards">
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-badge badge-1">
+            <i class="fas fa-check-circle"></i> Live Preview
+          </div>
+          <div class="floating-badge badge-2">
+            <i class="fas fa-download"></i> One-Click Download
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features-section py-5" id="features">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Why Portfolio?</span>
+      <h2 class="section-title">Everything You Need to<br/><span class="gradient-text">Stand Out</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+          <h4>Beautiful Templates</h4>
+          <p>8+ professionally designed templates. From developers to photographers — every profession covered.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-eye"></i></div>
+          <h4>Live Preview</h4>
+          <p>See your changes instantly as you type. No page refresh, no guessing — just real-time magic.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-download"></i></div>
+          <h4>Download Instantly</h4>
+          <p>Download your complete portfolio as a ZIP file. Host it anywhere — GitHub Pages, Netlify, anywhere.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-palette"></i></div>
+          <h4>Theme Customization</h4>
+          <p>Personalize colors, fonts, dark/light mode, and layout to match your personality.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-save"></i></div>
+          <h4>Auto Save</h4>
+          <p>Your data is automatically saved in your browser. Come back anytime and continue where you left off.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h4>Fully Responsive</h4>
+          <p>Every template is optimized for desktop, tablet, and mobile. Looks perfect on every device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEMPLATES SHOWCASE ============ -->
+<section class="templates-showcase py-5" id="templates">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Templates</span>
+      <h2 class="section-title">Pick Your Perfect<br/><span class="gradient-text">Starting Point</span></h2>
+    </div>
+    <div class="row g-4" id="homeTemplateGrid">
+      <!-- Injected by JS -->
+    </div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="templates.html" class="btn btn-primary-custom btn-lg">
+        <i class="fas fa-th-large me-2"></i>View All Templates
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how-section py-5 bg-section">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Process</span>
+      <h2 class="section-title">3 Steps to Your<br/><span class="gradient-text">Dream Portfolio</span></h2>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="how-step">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fas fa-th-large"></i></div>
+          <h4>Choose Template</h4>
+          <p>Browse our gallery of 8+ premium templates and pick the one that suits your style.</p>
+        </div>
+      </div>
+      <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="how-step">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fas fa-edit"></i></div>
+          <h4>Fill Your Details</h4>
+          <p>Add your skills, projects, education, experience, and customize the theme to your preference.</p>
+        </div>
+      </div>
+      <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="how-step">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fas fa-download"></i></div>
+          <h4>Download & Share</h4>
+          <p>Download your complete portfolio as HTML. Host it online and share your link with the world.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials-section py-5" id="testimonials">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Testimonials</span>
+      <h2 class="section-title">Loved by <span class="gradient-text">Professionals</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonial-card">
+          <div class="stars mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"Got my portfolio ready in 10 minutes! The Modern Developer template is absolutely stunning. Got 3 interview calls after sharing it."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar av-1">RK</div>
+            <div>
+              <strong>Rohit Jaiswal</strong>
+              <small>Full Stack Developer, Mumbai</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-card">
+          <div class="stars mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"As a designer I was skeptical, but the Creative Designer template is actually beautiful. The dark mode looks premium and the animations are smooth!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar av-2">PS</div>
+            <div>
+              <strong>Chandan Tiwari</strong>
+              <small>Software Developer, Delhi</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="testimonial-card">
+          <div class="stars mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p>"The live preview feature is a game changer. I could see exactly how my portfolio looked as I filled in my details. Highly recommend!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar av-3">AM</div>
+            <div>
+              <strong>Yusuf</strong>
+              <small>Manager, Mumbai</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq-section py-5 bg-section" id="faq">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="accordion custom-accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                Is Portfolio completely free?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes! Portfolio is 100% free. No sign-up required, no hidden charges. Build and download unlimited portfolios.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Do I need coding knowledge?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Not at all! Portfolio is designed for everyone. Just fill in your information, customize the look, and download.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Where is my data stored?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">All your data is stored locally in your browser's LocalStorage. Nothing is sent to any server. Your data stays with you.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Can I host the downloaded portfolio?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Absolutely! The downloaded portfolio is a standard HTML/CSS/JS package. Host it on GitHub Pages, Netlify, Vercel, or any web hosting service for free.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                Can I edit my portfolio later?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes! Your data auto-saves in your browser. Come back anytime and continue editing. Your progress is always saved.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact-section py-5" id="contact">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-eyebrow">Contact</span>
+      <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h6>Email</h6>
+              <p>rj8382326@gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h6>Location</h6>
+              <p>Mumbai, Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-github"></i></div>
+            <div>
+              <h6>linkedin</h6>
+              <p>https://www.linkedin.com/in/rohit-jaiswal-200116221</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="contact-form-card">
+          <form id="contactForm">
+            <div class="mb-3">
+              <input type="text" class="form-control custom-input" placeholder="Your Name" required/>
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control custom-input" placeholder="Email Address" required/>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control custom-input" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100">
+              <i class="fas fa-paper-plane me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <span class="brand-icon"><i class="fas fa-layer-group"></i></span>
+          Portfolio
+        </div>
+        <p class="footer-desc">The easiest way to build and share your professional portfolio. No coding required.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Product</h6>
+        <ul class="footer-links">
+          <li><a href="templates.html">Templates</a></li>
+          <li><a href="builder.html">Builder</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Company</h6>
+        <ul class="footer-links">
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Start Building Now</h6>
+        <p class="small text-muted">Join thousands of professionals who built their portfolio with Portfolio.</p>
+        <a href="builder.html" class="btn btn-primary-custom">
+          <i class="fas fa-rocket me-2"></i>Create Free Portfolio
+        </a>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="text-center footer-bottom">
+      <p>© 2024 Portfolio. Built with ❤️ for everyone. No backend. Just pure frontend magic.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

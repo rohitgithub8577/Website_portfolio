@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Templates – PortfolioForge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-icon"><i class="fas fa-layer-group"></i></span> PortfolioForge
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="templates.html">Templates</a></li>
+        <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="builder.html">Builder</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header-section">
+  <div class="container text-center">
+    <h1 class="page-title" data-aos="fade-up">Choose Your <span class="gradient-text">Template</span></h1>
+    <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">
+      8 professionally designed templates. Pick one and start building your portfolio in minutes.
+    </p>
+    <!-- Filter Tabs -->
+    <div class="filter-tabs mt-4" data-aos="fade-up" data-aos-delay="200">
+      <button class="filter-btn active" data-filter="all">All Templates</button>
+      <button class="filter-btn" data-filter="developer">Developer</button>
+      <button class="filter-btn" data-filter="designer">Designer</button>
+      <button class="filter-btn" data-filter="corporate">Corporate</button>
+      <button class="filter-btn" data-filter="creative">Creative</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES GRID -->
+<section class="templates-page-section py-5">
+  <div class="container">
+    <div class="row g-4" id="templatesGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE PREVIEW MODAL -->
+<div class="modal fade" id="previewModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="previewModalTitle">Template Preview</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe id="previewFrame" src="" frameborder="0" style="width:100%; height:600px;"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary-custom" id="useTemplateBtn">
+          <i class="fas fa-rocket me-2"></i>Use This Template
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-section py-4">
+  <div class="container text-center">
+    <p class="mb-0">© 2024 PortfolioForge. All templates are free to use.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/templates.js"></script>
+</body>
+</html>

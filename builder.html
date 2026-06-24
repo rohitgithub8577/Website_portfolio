@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Builder – Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/builder.css" rel="stylesheet"/>
+</head>
+<body class="builder-page">
+
+<!-- TOP BAR -->
+<nav class="builder-topbar">
+  <div class="d-flex align-items-center gap-3">
+    <a href="index.html" class="builder-logo">
+      <i class="fas fa-layer-group"></i> Portfolio
+    </a>
+    <span class="builder-divider">|</span>
+    <span class="builder-step-label">Builder</span>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <div class="autosave-indicator" id="autosaveIndicator">
+      <i class="fas fa-circle-notch fa-spin me-1"></i> Saving...
+    </div>
+    <a href="preview.html" class="btn btn-sm btn-preview" target="_blank">
+      <i class="fas fa-eye me-1"></i> Preview
+    </a>
+    <button class="btn btn-sm btn-download" id="downloadPortfolioBtn">
+      <i class="fas fa-download me-1"></i> Download
+    </button>
+  </div>
+</nav>
+
+<!-- BUILDER LAYOUT -->
+<div class="builder-layout">
+
+  <!-- SIDEBAR NAV -->
+  <aside class="builder-sidebar">
+    <div class="sidebar-template-info" id="sidebarTemplateInfo">
+      <div class="template-thumb" id="sidebarThumb">
+        <i class="fas fa-th-large"></i>
+      </div>
+      <div>
+        <small class="text-muted">Template</small>
+        <div class="fw-bold" id="sidebarTemplateName">Modern Developer</div>
+      </div>
+      <a href="templates.html" class="btn btn-xs btn-change-template ms-auto">Change</a>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link active" href="#" data-section="personal">
+        <i class="fas fa-user"></i> Personal Info
+      </a>
+      <a class="sidebar-link" href="#" data-section="social">
+        <i class="fas fa-share-alt"></i> Social Links
+      </a>
+      <a class="sidebar-link" href="#" data-section="skills">
+        <i class="fas fa-code"></i> Skills
+      </a>
+      <a class="sidebar-link" href="#" data-section="education">
+        <i class="fas fa-graduation-cap"></i> Education
+      </a>
+      <a class="sidebar-link" href="#" data-section="experience">
+        <i class="fas fa-briefcase"></i> Experience
+      </a>
+      <a class="sidebar-link" href="#" data-section="projects">
+        <i class="fas fa-project-diagram"></i> Projects
+      </a>
+      <a class="sidebar-link" href="#" data-section="certificates">
+        <i class="fas fa-certificate"></i> Certificates
+      </a>
+      <a class="sidebar-link" href="#" data-section="theme">
+        <i class="fas fa-palette"></i> Theme
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-sm btn-danger-soft w-100" id="clearDataBtn">
+        <i class="fas fa-trash me-2"></i>Clear All Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="builder-main">
+
+    <!-- ===== PERSONAL INFO ===== -->
+    <div class="builder-section active" id="section-personal">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-user"></i></div>
+        <div>
+          <h4>Personal Information</h4>
+          <p>This will appear in your portfolio's hero/about section.</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Full Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control custom-input" id="pFullName" placeholder="e.g. Rahul Kumar"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Designation <span class="text-danger">*</span></label>
+          <input type="text" class="form-control custom-input" id="pDesignation" placeholder="e.g. Full Stack Developer"/>
+        </div>
+        <div class="col-12">
+          <label class="form-label">About Me</label>
+          <textarea class="form-control custom-input" id="pAbout" rows="4" placeholder="Write a short bio about yourself..."></textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control custom-input" id="pEmail" placeholder="rahul@example.com"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" class="form-control custom-input" id="pPhone" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Address / City</label>
+          <input type="text" class="form-control custom-input" id="pAddress" placeholder="Mumbai, Maharashtra"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Website URL</label>
+          <input type="url" class="form-control custom-input" id="pWebsite" placeholder="https://yourwebsite.com"/>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Profile Photo</label>
+          <div class="photo-upload-area" id="photoUploadArea">
+            <div class="photo-preview" id="photoPreview">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="photo-upload-text">
+              <input type="file" id="pPhoto" accept="image/*" hidden/>
+              <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('pPhoto').click()">
+                <i class="fas fa-upload me-2"></i>Upload Photo
+              </button>
+              <p class="small text-muted mt-1">JPG, PNG, WebP — Max 2MB</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn btn-primary-custom" onclick="nextSection('social')">
+          Next: Social Links <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SOCIAL LINKS ===== -->
+    <div class="builder-section" id="section-social">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-share-alt"></i></div>
+        <div>
+          <h4>Social Links</h4>
+          <p>Connect your social profiles to your portfolio.</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label"><i class="fab fa-linkedin text-primary me-2"></i>LinkedIn</label>
+          <input type="url" class="form-control custom-input" id="sLinkedin" placeholder="https://linkedin.com/in/username"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label"><i class="fab fa-github me-2"></i>GitHub</label>
+          <input type="url" class="form-control custom-input" id="sGithub" placeholder="https://github.com/username"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label"><i class="fab fa-twitter text-info me-2"></i>Twitter / X</label>
+          <input type="url" class="form-control custom-input" id="sTwitter" placeholder="https://twitter.com/username"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label"><i class="fab fa-instagram text-danger me-2"></i>Instagram</label>
+          <input type="url" class="form-control custom-input" id="sInstagram" placeholder="https://instagram.com/username"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label"><i class="fab fa-facebook text-primary me-2"></i>Facebook</label>
+          <input type="url" class="form-control custom-input" id="sFacebook" placeholder="https://facebook.com/username"/>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label"><i class="fab fa-youtube text-danger me-2"></i>YouTube</label>
+          <input type="url" class="form-control custom-input" id="sYoutube" placeholder="https://youtube.com/@channel"/>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('personal')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <button class="btn btn-primary-custom" onclick="nextSection('skills')">
+          Next: Skills <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== SKILLS ===== -->
+    <div class="builder-section" id="section-skills">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-code"></i></div>
+        <div>
+          <h4>Skills</h4>
+          <p>Add your technical and professional skills with proficiency level.</p>
+        </div>
+      </div>
+      <div class="add-item-form mb-4" id="skillAddForm">
+        <div class="row g-2 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label">Skill Name</label>
+            <input type="text" class="form-control custom-input" id="skillName" placeholder="e.g. JavaScript"/>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Proficiency: <span id="skillLevelVal">80</span>%</label>
+            <input type="range" class="form-range" id="skillLevel" min="10" max="100" value="80"/>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Category</label>
+            <select class="form-select custom-input" id="skillCategory">
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="database">Database</option>
+              <option value="tools">Tools</option>
+              <option value="soft">Soft Skills</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-primary-custom w-100" id="addSkillBtn">
+              <i class="fas fa-plus me-1"></i>Add
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="skills-list" id="skillsList">
+        <!-- Skills rendered here -->
+      </div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('social')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <button class="btn btn-primary-custom" onclick="nextSection('education')">
+          Next: Education <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== EDUCATION ===== -->
+    <div class="builder-section" id="section-education">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div>
+          <h4>Education</h4>
+          <p>Add your educational qualifications.</p>
+        </div>
+      </div>
+      <div class="add-item-form mb-4">
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Degree / Course</label>
+            <input type="text" class="form-control custom-input" id="eduDegree" placeholder="e.g. B.Tech Computer Science"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Institute Name</label>
+            <input type="text" class="form-control custom-input" id="eduInstitute" placeholder="e.g. IIT Mumbai"/>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Start Year</label>
+            <input type="number" class="form-control custom-input" id="eduStart" placeholder="2019" min="1990" max="2030"/>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">End Year</label>
+            <input type="number" class="form-control custom-input" id="eduEnd" placeholder="2023" min="1990" max="2035"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Grade / CGPA</label>
+            <input type="text" class="form-control custom-input" id="eduGrade" placeholder="e.g. 8.5 CGPA / 85%"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Description (Optional)</label>
+            <textarea class="form-control custom-input" id="eduDesc" rows="2" placeholder="Brief description..."></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary-custom" id="addEduBtn">
+              <i class="fas fa-plus me-2"></i>Add Education
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="items-list" id="eduList"></div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('skills')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <button class="btn btn-primary-custom" onclick="nextSection('experience')">
+          Next: Experience <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <div class="builder-section" id="section-experience">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-briefcase"></i></div>
+        <div>
+          <h4>Work Experience</h4>
+          <p>Add your professional work history.</p>
+        </div>
+      </div>
+      <div class="add-item-form mb-4">
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Company Name</label>
+            <input type="text" class="form-control custom-input" id="expCompany" placeholder="e.g. Infosys Ltd."/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Designation</label>
+            <input type="text" class="form-control custom-input" id="expRole" placeholder="e.g. Senior Developer"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Duration</label>
+            <input type="text" class="form-control custom-input" id="expDuration" placeholder="e.g. Jan 2022 – Present"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control custom-input" id="expLocation" placeholder="e.g. Pune, India / Remote"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control custom-input" id="expDesc" rows="3" placeholder="Describe your role and key achievements..."></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary-custom" id="addExpBtn">
+              <i class="fas fa-plus me-2"></i>Add Experience
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="items-list" id="expList"></div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('education')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <button class="btn btn-primary-custom" onclick="nextSection('projects')">
+          Next: Projects <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== PROJECTS ===== -->
+    <div class="builder-section" id="section-projects">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-project-diagram"></i></div>
+        <div>
+          <h4>Projects</h4>
+          <p>Showcase your best work and projects.</p>
+        </div>
+      </div>
+      <div class="add-item-form mb-4">
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Project Title</label>
+            <input type="text" class="form-control custom-input" id="projTitle" placeholder="e.g. E-Commerce Website"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Technologies Used</label>
+            <input type="text" class="form-control custom-input" id="projTech" placeholder="e.g. React, Node.js, MongoDB"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control custom-input" id="projDesc" rows="3" placeholder="Describe the project, its purpose, features..."></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Live URL</label>
+            <input type="url" class="form-control custom-input" id="projLive" placeholder="https://yourproject.com"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">GitHub URL</label>
+            <input type="url" class="form-control custom-input" id="projGithub" placeholder="https://github.com/user/repo"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Project Image</label>
+            <input type="file" class="form-control custom-input" id="projImage" accept="image/*"/>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary-custom" id="addProjBtn">
+              <i class="fas fa-plus me-2"></i>Add Project
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="items-list" id="projList"></div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('experience')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <button class="btn btn-primary-custom" onclick="nextSection('certificates')">
+          Next: Certificates <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== CERTIFICATES ===== -->
+    <div class="builder-section" id="section-certificates">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-certificate"></i></div>
+        <div>
+          <h4>Certificates</h4>
+          <p>Add certifications and awards to boost credibility.</p>
+        </div>
+      </div>
+      <div class="add-item-form mb-4">
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Certificate Name</label>
+            <input type="text" class="form-control custom-input" id="certName" placeholder="e.g. AWS Certified Developer"/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Issuing Organization</label>
+            <input type="text" class="form-control custom-input" id="certOrg" placeholder="e.g. Amazon Web Services"/>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Issue Date</label>
+            <input type="month" class="form-control custom-input" id="certDate"/>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Credential ID</label>
+            <input type="text" class="form-control custom-input" id="certId" placeholder="Optional"/>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Certificate URL</label>
+            <input type="url" class="form-control custom-input" id="certUrl" placeholder="https://..."/>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary-custom" id="addCertBtn">
+              <i class="fas fa-plus me-2"></i>Add Certificate
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="items-list" id="certList"></div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('projects')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <button class="btn btn-primary-custom" onclick="nextSection('theme')">
+          Next: Theme <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== THEME ===== -->
+    <div class="builder-section" id="section-theme">
+      <div class="section-heading">
+        <div class="section-icon"><i class="fas fa-palette"></i></div>
+        <div>
+          <h4>Theme Customization</h4>
+          <p>Personalize colors, fonts, and layout to your preference.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <!-- Color Scheme -->
+        <div class="col-12">
+          <h6 class="theme-label">Color Scheme</h6>
+          <div class="color-presets" id="colorPresets">
+            <div class="color-preset active" data-primary="#6366f1" data-secondary="#8b5cf6" title="Indigo Violet">
+              <div style="background: linear-gradient(135deg, #6366f1, #8b5cf6)"></div>
+            </div>
+            <div class="color-preset" data-primary="#0ea5e9" data-secondary="#38bdf8" title="Sky Blue">
+              <div style="background: linear-gradient(135deg, #0ea5e9, #38bdf8)"></div>
+            </div>
+            <div class="color-preset" data-primary="#10b981" data-secondary="#34d399" title="Emerald">
+              <div style="background: linear-gradient(135deg, #10b981, #34d399)"></div>
+            </div>
+            <div class="color-preset" data-primary="#f59e0b" data-secondary="#fbbf24" title="Amber">
+              <div style="background: linear-gradient(135deg, #f59e0b, #fbbf24)"></div>
+            </div>
+            <div class="color-preset" data-primary="#ef4444" data-secondary="#f97316" title="Red Orange">
+              <div style="background: linear-gradient(135deg, #ef4444, #f97316)"></div>
+            </div>
+            <div class="color-preset" data-primary="#ec4899" data-secondary="#a855f7" title="Pink Purple">
+              <div style="background: linear-gradient(135deg, #ec4899, #a855f7)"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Custom Colors -->
+        <div class="col-md-4">
+          <label class="form-label">Primary Color</label>
+          <div class="color-pick-wrap">
+            <input type="color" class="color-picker" id="themePrimary" value="#6366f1"/>
+            <span class="color-hex" id="primaryHex">#6366f1</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Secondary Color</label>
+          <div class="color-pick-wrap">
+            <input type="color" class="color-picker" id="themeSecondary" value="#8b5cf6"/>
+            <span class="color-hex" id="secondaryHex">#8b5cf6</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Background</label>
+          <div class="color-pick-wrap">
+            <input type="color" class="color-picker" id="themeBg" value="#0f0f1a"/>
+            <span class="color-hex" id="bgHex">#0f0f1a</span>
+          </div>
+        </div>
+        <!-- Font -->
+        <div class="col-md-6">
+          <label class="form-label">Font Style</label>
+          <select class="form-select custom-input" id="themeFont">
+            <option value="Inter">Inter (Modern)</option>
+            <option value="Roboto">Roboto (Clean)</option>
+            <option value="Poppins">Poppins (Friendly)</option>
+            <option value="Playfair Display">Playfair Display (Elegant)</option>
+            <option value="Space Grotesk">Space Grotesk (Tech)</option>
+            <option value="DM Sans">DM Sans (Minimal)</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Base Font Size</label>
+          <select class="form-select custom-input" id="themeFontSize">
+            <option value="14px">Small (14px)</option>
+            <option value="16px" selected>Medium (16px)</option>
+            <option value="18px">Large (18px)</option>
+          </select>
+        </div>
+        <!-- Dark / Light Mode -->
+        <div class="col-12">
+          <label class="form-label">Portfolio Mode</label>
+          <div class="mode-toggle-wrap">
+            <button class="mode-btn active" id="darkModeBtn" onclick="setMode('dark')">
+              <i class="fas fa-moon me-2"></i>Dark Mode
+            </button>
+            <button class="mode-btn" id="lightModeBtn" onclick="setMode('light')">
+              <i class="fas fa-sun me-2"></i>Light Mode
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer">
+        <button class="btn btn-secondary-custom" onclick="nextSection('certificates')">
+          <i class="fas fa-arrow-left me-2"></i>Back
+        </button>
+        <a href="preview.html" class="btn btn-primary-custom" target="_blank">
+          <i class="fas fa-eye me-2"></i>Preview Portfolio
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- LIVE MINI PREVIEW PANEL -->
+  <aside class="preview-panel">
+    <div class="preview-panel-header">
+      <span><i class="fas fa-eye me-2"></i>Live Preview</span>
+      <a href="preview.html" target="_blank" class="btn btn-xs btn-outline-light">Full Preview</a>
+    </div>
+    <div class="preview-panel-body">
+      <iframe id="livePreviewFrame" src="preview.html" frameborder="0"></iframe>
+    </div>
+    <div class="preview-panel-footer">
+      <button class="btn btn-sm btn-primary-custom w-100" id="refreshPreviewBtn">
+        <i class="fas fa-sync me-2"></i>Refresh Preview
+      </button>
+    </div>
+  </aside>
+
+</div>
+
+<!-- DOWNLOAD MODAL -->
+<div class="modal fade" id="downloadModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-download me-2"></i>Download Portfolio</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="download-options">
+          <div class="download-option" id="dlHtml">
+            <div class="dl-icon"><i class="fab fa-html5"></i></div>
+            <div>
+              <strong>Download as HTML</strong>
+              <small>Single HTML file with embedded CSS & JS</small>
+            </div>
+            <i class="fas fa-chevron-right ms-auto"></i>
+          </div>
+          <div class="download-option" id="dlPrint">
+            <div class="dl-icon"><i class="fas fa-print"></i></div>
+            <div>
+              <strong>Print / Save as PDF</strong>
+              <small>Print your portfolio or save as PDF</small>
+            </div>
+            <i class="fas fa-chevron-right ms-auto"></i>
+          </div>
+          <div class="download-option" id="dlJson">
+            <div class="dl-icon"><i class="fas fa-database"></i></div>
+            <div>
+              <strong>Export Data (JSON)</strong>
+              <small>Export your portfolio data as JSON backup</small>
+            </div>
+            <i class="fas fa-chevron-right ms-auto"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLEAR CONFIRM MODAL -->
+<div class="modal fade" id="clearModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content custom-modal">
+      <div class="modal-body text-center py-4">
+        <div class="text-warning mb-3" style="font-size:3rem"><i class="fas fa-exclamation-triangle"></i></div>
+        <h5>Clear All Data?</h5>
+        <p class="text-muted small">This will permanently delete all your portfolio data. This cannot be undone.</p>
+        <div class="d-flex gap-2 justify-content-center">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger" id="confirmClearBtn">Yes, Clear All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>
